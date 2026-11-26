@@ -1,0 +1,28 @@
+.page-index .hero { --page-accent: #efad4e; }
+.page-index .section-heading h2 { text-wrap: balance; }
+.page-index .home-feature-card {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+.page-index .home-feature-card h3 { margin-top: 0; }
+.page-index .home-feature-card .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  color: #861b23;
+  font-weight: 700;
+}
+.page-index .home-feature-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  background: #fbf0e2;
+  color: #861b23;
+  font-size: 1.5rem;
+}
