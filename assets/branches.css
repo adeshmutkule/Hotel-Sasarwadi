@@ -1,136 +1,188 @@
 .page-branches .hero {
   min-height: 360px;
-  background: radial-gradient(ellipse at 80% 10%, #a70d194d 0, transparent 38%), linear-gradient(120deg, #180d0b, #651b20 70%, #201411);
+  background-image:
+    radial-gradient(ellipse at 78% 12%, rgba(232, 180, 77, 0.25), transparent 34%),
+    linear-gradient(125deg, #321418, #76232a 58%, #a64b34);
   text-align: center;
 }
-.page-branches .hero-copy { width: 100%; }
-.page-branches .hero h1 { margin-inline: auto; }
-.page-branches .hero p { margin-inline: auto; }
-.page-branches .hero-credit { display: none; }
-.page-branches #top { display: none; }
-.branch-list { padding-top: 56px; }
-.branch-list-heading { max-width: 760px; margin: 0 auto 34px; text-align: center; }
-.branch-list-heading h2 { margin: 10px 0; color: var(--wine); }
-.branch-list-heading p { color: #745b4b; margin: 0; }
-.branch-list .dynamic-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 24px;
+
+.page-branches .hero-copy {
+  padding-block: 72px;
 }
+
+.page-branches .hero h1,
+.page-branches .hero p {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.page-branches .hero-credit,
+.page-branches #top {
+  display: none;
+}
+
+.branch-list-heading {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.branch-list-heading .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(166, 75, 52, 0.18);
+  border-radius: 999px;
+  background: #f7e9d7;
+  color: var(--rust);
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+
+.branch-list-heading h2 {
+  margin: 13px 0 9px;
+  color: var(--wine);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.branch-list-heading p {
+  max-width: 65ch;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.branch-list .dynamic-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 23px;
+}
+
 .branch-card {
   position: relative;
   min-width: 0;
-  padding: 28px;
+  padding: 27px;
   overflow: hidden;
-  border: 1px solid #e8d7c4;
+  border: 1px solid var(--line);
   border-top: 4px solid var(--wine);
-  border-radius: 16px;
-  background: linear-gradient(145deg, #fff 0%, #fff8ec 100%);
-  box-shadow: 0 12px 30px #43260c12;
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(232, 180, 77, 0.12), transparent 45%),
+    var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 230ms ease, box-shadow 230ms ease, border-color 230ms ease;
 }
-.branch-card::after {
-  position: absolute;
-  right: -40px;
-  bottom: -70px;
-  width: 170px;
-  height: 170px;
-  border: 1px solid #a70d1915;
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-  transition: transform .5s ease;
-}
+
 .branch-card:hover {
-  transform: translateY(-8px);
-  border-color: #d7b991;
-  box-shadow: 0 20px 42px #43260c20;
+  transform: translateY(-5px);
+  border-color: #d7bd9d;
+  box-shadow: 0 24px 54px rgba(48, 27, 18, 0.16);
 }
-.branch-card:hover::after { transform: scale(1.35); }
+
+.js body.page-branches .reveal.visible.branch-card:hover {
+  transform: translateY(-5px);
+}
+
 .branch-card-number {
   display: inline-block;
-  margin-bottom: 12px;
-  color: #a45c25;
-  font: 700 12px "DM Sans", sans-serif;
+  margin-bottom: 9px;
+  color: var(--rust);
+  font: 700 11px "DM Sans", sans-serif;
   letter-spacing: 2px;
 }
+
 .branch-card h3 {
-  margin: 0 0 9px;
+  margin: 0 0 8px;
   color: var(--wine);
-  font-size: 30px;
+  font-size: 29px;
+  font-weight: 800;
 }
+
 .branch-address {
-  min-height: 68px;
-  margin: 0 0 22px;
-  color: #59473b;
-  font-size: 16px;
+  min-height: 67px;
+  margin: 0 0 20px;
+  color: var(--muted);
   line-height: 1.55;
 }
+
 .branch-actions {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
+
 .branch-action {
   display: flex;
-  min-height: 46px;
+  min-height: 45px;
   align-items: center;
   justify-content: center;
-  padding: 9px 10px;
-  border: 1px solid #e1cdb7;
-  border-radius: 9px;
+  padding: 8px 10px;
+  border: 1px solid #dfcfbd;
+  border-radius: 11px;
   background: #fff;
-  color: #40251d;
-  font: 700 14px Mukta, sans-serif;
+  color: var(--ink);
+  font-weight: 800;
   text-align: center;
-  transition: background .2s ease, color .2s ease, transform .2s ease;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
 }
+
 .branch-action:hover {
   transform: translateY(-2px);
   background: var(--wine);
   color: #fff;
 }
-.branch-action:disabled {
-  border-color: #e7e1d9;
-  background: #f2efeb;
-  color: #91877d;
-  cursor: not-allowed;
-}
+
 .branch-call {
-  border-color: #a70d19;
-  background: #a70d19;
+  border-color: var(--wine);
+  background: var(--wine);
   color: #fff;
 }
-.branch-call:hover { border-color: #7d1018; background: #7d1018; color: #fff; }
+
 .branch-directions {
   border-color: #1d5e8a;
   background: #1d5e8a;
   color: #fff;
 }
-.branch-directions:hover { border-color: #174b70; background: #174b70; color: #fff; }
+
 .branch-google {
-  border-color: #d5c3a9;
-  background: #f5f0e7;
-  color: #3b342e;
+  background: #f4ecdf;
 }
-.branch-google:hover { border-color: #c2a883; background: #e9dfd0; color: #271b15; }
+
 .branch-whatsapp {
   border-color: #168746;
   background: #168746;
   color: #fff;
 }
-.branch-whatsapp:hover { border-color: #0f7239; background: #0f7239; color: #fff; }
-@media (max-width: 575px) {
-  .page-branches .hero { min-height: 310px; }
-  .branch-list { padding-top: 40px; }
-  .branch-card { padding: 22px; }
-  .branch-card h3 { font-size: 26px; }
-  .branch-address { min-height: 0; }
+
+.branch-action:disabled {
+  background: #eee8e0;
+  color: #92877c;
+  cursor: not-allowed;
 }
+
+@media (max-width: 767px) {
+  .page-branches .hero {
+    min-height: 300px;
+  }
+
+  .branch-card {
+    padding: 22px;
+  }
+
+  .branch-address {
+    min-height: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .branch-card,
-  .branch-card::after,
-  .branch-action { transition: none; }
-  .branch-card:hover { transform: none; }
+  .branch-action {
+    transition: none;
+  }
+
+  .branch-card:hover {
+    transform: none;
+  }
 }

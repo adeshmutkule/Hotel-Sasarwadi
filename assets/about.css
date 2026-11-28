@@ -1,2 +1,7 @@
-.page-about .hero { --page-accent: #efad4e; }
-.page-about .section-heading h2 { text-wrap: balance; }
+.page-about .hero h1 {
+  max-width: 760px;
+}
+
+.page-about .section-heading h2 {
+  text-wrap: balance;
+}

@@ -52,7 +52,7 @@ function menu(query = '') {
   }
   items.forEach(item => {
     const card = el('article', '', target);
-    card.className = 'tile';
+    card.className = 'tile reveal';
     if (item.image) {
       const image = el('img', '', card);
       image.src = item.image;
@@ -78,6 +78,7 @@ function menu(query = '') {
     el('p', item.description, details);
     details.open = item.en === selectedMenuDish;
   });
+  window.refreshReveals?.(target);
 }
 
 function renderBranch(branch, parent, index) {
@@ -175,14 +176,85 @@ C.branches.forEach((branch, index) => {
   }
 });
 
-const reviewGrid = $('google-reviews');
-if (reviewGrid) {
+function renderContactBranchDetails(branch, parent) {
+  parent.replaceChildren();
+
+  if (branch.ownerName) {
+    const owner = el('p', '', parent);
+    owner.className = 'contact-branch-detail';
+    const ownerIcon = el('i', '', owner);
+    ownerIcon.className = 'bi bi-person-badge';
+    ownerIcon.setAttribute('aria-hidden', 'true');
+    const ownerText = el('span', '', owner);
+    el('strong', 'मालक: ', ownerText);
+    el('span', branch.ownerName, ownerText);
+  }
+
+  const phone = el('p', '', parent);
+  phone.className = 'contact-branch-detail';
+  const phoneIcon = el('i', '', phone);
+  phoneIcon.className = 'bi bi-telephone';
+  phoneIcon.setAttribute('aria-hidden', 'true');
+  const phoneLabel = el('strong', 'फोन: ', phone);
+  if (branch.phone) link(phoneLabel, branch.phone, 'tel:' + branch.phone, 'contact-branch-phone');
+  else el('span', 'फोन नंबर उपलब्ध नाही', phone);
+
+  const address = el('p', '', parent);
+  address.className = 'contact-branch-detail contact-branch-address';
+  const locationIcon = el('i', '', address);
+  locationIcon.className = 'bi bi-geo-alt';
+  locationIcon.setAttribute('aria-hidden', 'true');
+  el('span', branch.address, address);
+
+  const actions = el('div', '', parent);
+  actions.className = 'contact-branch-actions';
+  link(actions, 'Call', branch.phone ? 'tel:' + branch.phone : '', 'branch-action branch-call');
+  link(actions, 'Location', branch.maps, 'branch-action branch-directions');
+  if (wa(branch)) {
+    link(actions, 'WhatsApp enquiry', wa(branch), 'branch-action branch-whatsapp', branch.id);
+  }
+  link(actions, 'Google reviews', branch.maps, 'branch-action branch-google');
+}
+
+const contactBranches = $('contact-branches');
+const branchDetailsDialog = $('branch-details-dialog');
+const branchDetailsTitle = $('branch-details-title');
+const branchDetailsContent = $('branch-details-content');
+const branchDetailsClose = $('branch-details-close');
+
+if (branchDetailsClose && branchDetailsDialog) {
+  branchDetailsClose.addEventListener('click', () => branchDetailsDialog.close());
+  branchDetailsDialog.addEventListener('click', event => {
+    if (event.target === branchDetailsDialog) branchDetailsDialog.close();
+  });
+}
+
+if (contactBranches) {
   C.branches.forEach(branch => {
-    const card = el('article', '', reviewGrid);
-    card.className = 'review-link-card tile';
-    el('h3', branch.name, card);
-    el('p', 'Google Mapsवरील खरे customer reviews वाचा आणि पोस्ट करा.', card);
-    link(card, 'Google reviews वाचा', branch.maps, 'review-link');
+    const card = el('article', '', contactBranches);
+    card.className = 'contact-branch-card reveal';
+
+    const heading = el('div', '', card);
+    heading.className = 'contact-branch-heading';
+    const badge = el('span', String(branch.id).padStart(2, '0'), heading);
+    badge.className = 'contact-branch-badge';
+    el('h3', branch.name, heading);
+
+    const viewDetails = el('button', '', card);
+    viewDetails.type = 'button';
+    viewDetails.className = 'contact-branch-summary';
+    viewDetails.setAttribute('aria-haspopup', 'dialog');
+    viewDetails.setAttribute('aria-controls', 'branch-details-dialog');
+    el('span', 'तपशील पहा', viewDetails);
+    const icon = el('i', '', viewDetails);
+    icon.className = 'bi bi-arrow-up-right';
+    icon.setAttribute('aria-hidden', 'true');
+
+    viewDetails.addEventListener('click', () => {
+      branchDetailsTitle.textContent = branch.name;
+      renderContactBranchDetails(branch, branchDetailsContent);
+      branchDetailsDialog.showModal();
+    });
   });
 }
 

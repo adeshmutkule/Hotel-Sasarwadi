@@ -11,12 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&amp;family=DM+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
-  <link href="assets/style.css" rel="stylesheet"/>
+  <link href="assets/common.css" rel="stylesheet"/>
   <link href="assets/contact.css" rel="stylesheet"/>
-  <link href="assets/cards.css" rel="stylesheet"/>
-  <link href="assets/features.css" rel="stylesheet"/>
-  <link href="assets/footer.css" rel="stylesheet"/>
-  <link href="assets/design.css" rel="stylesheet"/>
   <link href="assets/logo.png" rel="icon"/>
  </head>
  <body class="page-contact">
@@ -101,52 +97,90 @@
      ग्राहक अभिप्राय
     </div>
    </div>
-   <section class="section container">
-    <div class="row g-4">
-     <div class="col-lg-8">
-      <form class="panel" id="review">
-       <p>
-        तुमचा प्रामाणिक अनुभव शेअर करा. Google Maps मध्ये स्वतः review पोस्ट करा. सर्व ratings स्वागतार्ह आहेत.
-       </p>
-       <h2>
-        तुमचा अभिप्राय
-       </h2>
-       <label for="name">
-        नाव
-       </label>
-       <input class="form-control" id="name" maxlength="80"/>
-       <label for="branch">
-        शाखा
-       </label>
-       <select class="form-select" id="branch" required="">
-       </select>
-       <label>
-        Rating
-       </label>
-       <div id="stars">
+   <section class="section container contact-main">
+    <div class="section-heading contact-branches-heading">
+     <span class="eyebrow">FIVE LOCATIONS • ONE SASARWADI</span>
+     <h2>शाखा आणि संपर्क</h2>
+     <p>शाखेची माहिती पाहण्यासाठी View दाबा; फोन, पत्ता किंवा WhatsApp वर संपर्क साधा.</p>
+    </div>
+    <div class="contact-branches-grid" id="contact-branches"></div>
+    <dialog aria-labelledby="branch-details-title" class="branch-details-dialog" id="branch-details-dialog">
+     <div class="branch-details-dialog-inner">
+      <div class="branch-details-dialog-header">
+       <div>
+        <p class="branch-details-dialog-kicker">शाखेचा संपर्क तपशील</p>
+        <h2 id="branch-details-title"></h2>
        </div>
-       <label for="message">
-        अभिप्राय
-       </label>
-       <textarea class="form-control" id="message" maxlength="1000" required="" rows="5"></textarea>
-       <button class="btn mt-3">
-        Copy feedback &amp; open Google Maps
+       <button aria-label="Close" class="branch-details-dialog-close" id="branch-details-close" type="button">
+        <i aria-hidden="true" class="bi bi-x-lg"></i>
        </button>
-       <p id="status" role="status">
-       </p>
-      </form>
+      </div>
+      <div class="contact-branch-info" id="branch-details-content"></div>
      </div>
+    </dialog>
+   </section>
+   <section class="section container contact-feedback-section">
+    <div class="contact-feedback-layout">
+     <aside class="contact-feedback-guide">
+      <span class="eyebrow">तुमचे मत महत्त्वाचे</span>
+      <h2>तुमचा अनुभव इतरांना योग्य शाखा निवडायला मदत करू शकतो.</h2>
+      <p>अभिप्राय देण्यासाठी फक्त तीन सोप्या पायऱ्या:</p>
+      <ol class="contact-feedback-steps">
+       <li><span class="contact-feedback-step-number">01</span><span>शाखा आणि रेटिंग निवडा</span></li>
+       <li><span class="contact-feedback-step-number">02</span><span>तुमचा अनुभव लिहा</span></li>
+       <li><span class="contact-feedback-step-number">03</span><span>कॉपी करून Google Maps वर स्वतः पोस्ट करा</span></li>
+      </ol>
+      <p class="contact-feedback-note">
+       <i aria-hidden="true" class="bi bi-shield-check"></i>
+       <span>तुमच्या संमतीशिवाय काहीही पोस्ट होत नाही.</span>
+      </p>
+     </aside>
+     <form class="panel contact-form" id="review">
+      <p>
+       तुमचा प्रामाणिक अनुभव शेअर करा. Google Maps मध्ये स्वतः review पोस्ट करा. सर्व ratings स्वागतार्ह आहेत.
+      </p>
+      <h2>
+       तुमचा अभिप्राय
+      </h2>
+      <label for="name">
+       नाव
+      </label>
+      <input class="form-control" id="name" maxlength="80"/>
+      <label for="branch">
+       शाखा
+      </label>
+      <select class="form-select" id="branch" required="">
+      </select>
+      <label>
+       Rating
+      </label>
+      <div id="stars">
+      </div>
+      <label for="message">
+       अभिप्राय
+      </label>
+      <textarea class="form-control" id="message" maxlength="1000" required="" rows="3"></textarea>
+      <button class="btn">
+       Copy feedback &amp; open Google Maps
+      </button>
+      <p id="status" role="status">
+      </p>
+     </form>
     </div>
    </section>
-   <section class="section container google-reviews">
-     <div class="section-heading">
-      <span class="eyebrow">REAL CUSTOMER REVIEWS</span>
-      <h2>ग्राहकांचे खरे अभिप्राय</h2>
-      <p>Google Maps वर प्रत्येक शाखेचे प्रत्यक्ष reviews वाचा किंवा तुमचा अनुभव पोस्ट करा.</p>
-     </div>
-     <div class="dynamic-grid" id="google-reviews"></div>
-    </section>
-   <section class="section container">
+   <details class="contact-library container">
+    <summary class="contact-library-summary">
+     <span class="contact-library-icon">
+      <i aria-hidden="true" class="bi bi-journal-richtext"></i>
+     </span>
+     <span class="contact-library-copy">
+      <span class="contact-library-kicker">अधिक जाणून घ्या</span>
+      <strong>खाद्यसंस्कृती, पदार्थ आणि वारंवार विचारलेले प्रश्न</strong>
+      <small>मेनू, परंपरा आणि भेटीपूर्वीचे उपयुक्त प्रश्न जाणून घ्या.</small>
+     </span>
+     <i aria-hidden="true" class="bi bi-chevron-down contact-library-chevron"></i>
+    </summary>
+   <section class="contact-library-section">
     <div class="section-heading reveal">
      <span class="eyebrow">
       SASARWADI • MAHARASHTRA
@@ -299,7 +333,7 @@
      </article>
     </div>
    </section>
-   <section class="section container">
+   <section class="contact-library-section">
     <div class="section-heading reveal">
      <span class="eyebrow">
       SASARWADI • MAHARASHTRA
@@ -452,7 +486,7 @@
      </article>
     </div>
    </section>
-   <section class="section container">
+   <section class="contact-library-section">
     <div class="section-heading reveal">
      <span class="eyebrow">
       SASARWADI • MAHARASHTRA
@@ -743,7 +777,7 @@
      </article>
     </div>
    </section>
-   <section class="section container">
+   <section class="contact-faq">
     <div class="section-heading">
      <h2>
       नेहमी विचारले जाणारे प्रश्न
@@ -800,16 +834,17 @@
      </details>
     </div>
    </section>
-   <section class="cta">
-    <div class="container">
-     <h2>
-      चवीचा अनुभव शेअर करा
-     </h2>
-     <p>
-      तुमचा प्रामाणिक अभिप्राय आम्हाला द्या.
-     </p>
-     <a class="btn" href="contact.html">
-      अभिप्राय लिहा
+   </details>
+   <section class="cta contact-branch-cta">
+    <div class="container contact-branch-cta-inner">
+     <div class="contact-branch-cta-copy">
+      <span class="eyebrow">जवळची शाखा निवडा</span>
+      <h2>तुमच्या जवळची सासरवाडी शाखा निवडा</h2>
+      <p>फोन, पत्ता आणि WhatsApp संपर्कासाठी शाखेचे तपशील पाहा.</p>
+     </div>
+     <a class="btn" href="branches.html">
+      <span>शाखा शोधा</span>
+      <i aria-hidden="true" class="bi bi-arrow-right"></i>
      </a>
     </div>
    </section>
