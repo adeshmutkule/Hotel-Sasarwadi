@@ -15,8 +15,8 @@ window.CONFIG = {
       "id": "2",
       "name": "Moshi",
       "address": "Pune - Nashik Highway, near Priya Electronics, Moshi Gaon, Moshi, Pimpri-Chinchwad, Maharashtra 411070",
-      "phone": "+918237291010",
-      "whatsapp": "918237291010",
+      "phone": "8087587080",
+      "whatsapp": "8087587080",
       "maps": "https://maps.google.com/?cid=7518541216504465861",
       "hours": "कृपया शाखेकडून वेळ निश्चित करा",
       "image": ""
