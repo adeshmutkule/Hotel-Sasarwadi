@@ -38,3 +38,26 @@
 .page-index .home-feature-card .text-link:hover {
   color: var(--rust);
 }
+
+.page-index .hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: var(--hero-next, var(--hero));
+  background-position: center;
+  background-size: cover;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1400ms ease;
+}
+
+.page-index .hero.home-slide-fade::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-index .hero::before {
+    transition: none;
+  }
+}

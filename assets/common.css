@@ -28,10 +28,18 @@ body {
     radial-gradient(ellipse at 2% 20%, rgba(232, 180, 77, 0.08), transparent 28rem),
     var(--cream);
   color: var(--ink);
-  font-family: "Mukta", sans-serif;
+  font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
   font-size: 17px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+body :is(h1, h2, h3) {
+  font-family: "Noto Serif Devanagari", "Playfair Display", serif;
+}
+
+body.lang-en :is(h1, h2, h3) {
+  font-family: "Playfair Display", "Noto Serif Devanagari", serif;
 }
 
 ::selection {
@@ -112,6 +120,7 @@ textarea {
   color: #fff5e8;
   font-size: clamp(17px, 2vw, 23px);
   font-weight: 800;
+  font-family: "Noto Sans Devanagari", "DM Sans", sans-serif;
   line-height: 1.15;
 }
 
@@ -147,6 +156,7 @@ textarea {
   padding: 8px 0;
   border-bottom: 2px solid transparent;
   color: #f4e9dc;
+  font-family: "Noto Sans Devanagari", "DM Sans", sans-serif;
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -157,6 +167,11 @@ textarea {
 .site-header nav a[aria-current="page"] {
   border-bottom-color: var(--gold);
   color: var(--gold);
+}
+
+body.lang-en .brand,
+body.lang-en .site-header nav a {
+  font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
 }
 
 #toggle {
@@ -744,7 +759,7 @@ dialog > .btn {
 }
 
 .lang-en {
-  font-family: "DM Sans", "Mukta", sans-serif;
+  font-family: "DM Sans", "Noto Sans Devanagari", sans-serif;
 }
 
 .js .reveal {

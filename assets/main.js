@@ -74,6 +74,7 @@ function menu(query = '') {
     el('p', item.price || 'Price pending', card);
     const details = el('details', '', card);
     details.className = 'dish-details';
+    details.name = 'menu-dish-details';
     el('summary', 'अधिक माहिती', details);
     el('p', item.description, details);
     details.open = item.en === selectedMenuDish;
@@ -429,6 +430,9 @@ function renderMobileBranchActions() {
     if (!selectedBranchId) {
       selectedLabel.textContent = window.siteLanguage === 'en' ? 'Choose a Branch' : 'शाखा निवडा';
     }
+    document.querySelectorAll('.contact-branch-summary > span').forEach(label => {
+      label.textContent = window.siteLanguage === 'en' ? 'View details' : 'तपशील पहा';
+    });
     updateActions();
     document.querySelectorAll('[data-whatsapp-branch]').forEach(anchor => {
       const branch = C.branches.find(item => item.id === anchor.dataset.whatsappBranch);
