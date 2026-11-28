@@ -6,7 +6,7 @@ window.CONFIG = {
       "name": "Pimple Saudagar",
       "address": "Opposite CNG petrol pump, Kate Vasti, Pimple Saudagar, Pimpri-Chinchwad, Maharashtra 411027",
       "phone": "+919763953131",
-      "whatsapp": "+919763953131",
+      "whatsapp": "919763953131",
       "maps": "https://maps.google.com/?cid=3334653595844881401",
       "hours": "कृपया शाखेकडून वेळ निश्चित करा",
       "image": ""
