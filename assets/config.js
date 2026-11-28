@@ -215,3 +215,46 @@ window.CONFIG = {
     }
   ]
 };
+
+// WhatsApp Number Fix
+window.CONFIG.branches.forEach((branch) => {
+    let number = String(branch.whatsapp || branch.phone)
+        .replace(/\D/g, "");
+
+    if (number.length === 10) {
+        number = "91" + number;
+    }
+
+    branch.whatsapp = number;
+});
+
+// WhatsApp URL Generator
+window.getWhatsAppUrl = function (number, message = "") {
+    number = String(number).replace(/\D/g, "");
+
+    if (number.length === 10) {
+        number = "91" + number;
+    }
+
+    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+};
+
+// Open WhatsApp
+window.openWhatsApp = function (branchId) {
+    const branch = window.CONFIG.branches.find(
+        b => String(b.id) === String(branchId)
+    );
+
+    if (!branch) {
+        alert("Branch not found");
+        return;
+    }
+
+    const message = `नमस्कार, मला हॉटेल सासरवाडी ${branch.name} शाखेबद्दल माहिती हवी आहे.`;
+
+    window.open(
+        getWhatsAppUrl(branch.whatsapp, message),
+        "_blank",
+        "noopener,noreferrer"
+    );
+};
