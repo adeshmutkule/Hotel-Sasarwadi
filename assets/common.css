@@ -368,10 +368,6 @@ body.lang-en .site-header nav a {
   border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
-}
-
-.food-card,
-.tile {
   transition: transform 230ms ease, box-shadow 230ms ease, border-color 230ms ease;
 }
 
@@ -1207,3 +1203,130 @@ dialog > .btn {
   }
 }
 
+
+/* Shared menu and gallery tiles */
+#menu .tile,
+#gallery .tile {
+  padding: 0;
+  border-top: 0;
+}
+
+#menu .tile img,
+#gallery .tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+/* Shared branch actions */
+.branch-actions,
+.contact-branch-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.branch-action {
+  display: flex;
+  min-width: 0;
+  min-height: 45px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 1px solid #dfcfbd;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  text-align: center;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.branch-call {
+  border-color: var(--wine);
+  background: var(--wine);
+  color: #fff;
+}
+
+.branch-directions {
+  border-color: #1d5e8a;
+  background: #1d5e8a;
+  color: #fff;
+}
+
+.branch-google {
+  background: #f4ecdf;
+}
+
+.branch-whatsapp {
+  border-color: #168746;
+  background: #168746;
+  color: #fff;
+}
+
+.branch-action:disabled {
+  background: #eee8e0;
+  color: #92877c;
+  cursor: not-allowed;
+}
+
+/* Interactive depth and photo viewer */
+.photo img,
+#gallery .tile img,
+#menu .tile img {
+  cursor: zoom-in;
+}
+
+.photo-viewer {
+  width: min(94vw, 960px);
+  max-height: 92vh;
+  padding: clamp(12px, 2vw, 24px);
+  text-align: center;
+}
+
+.photo-viewer img {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #291b17;
+}
+
+.photo-viewer .btn {
+  min-width: 110px;
+  margin-top: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.food-card, .tile, .branch-card, .contact-branch-card) {
+    transform-origin: center;
+    rotate: var(--depth-axis-x, 0) var(--depth-axis-y, 1) 0 var(--depth-angle, 0deg);
+    transition-property: transform, box-shadow, border-color, opacity, rotate;
+    transition-duration: 230ms, 230ms, 230ms, 550ms, 160ms;
+  }
+
+  :is(.food-card, .tile, .branch-card, .contact-branch-card):hover {
+    box-shadow: 0 24px 48px rgba(48, 27, 18, .19), 0 5px 0 rgba(166, 75, 52, .09);
+    border-color: #d7bd9d;
+  }
+
+  .js .reveal.visible:is(.tile, .branch-card, .contact-branch-card) {
+    transition-property: transform, opacity, rotate, box-shadow, border-color;
+    transition-duration: 230ms, 550ms, 160ms, 230ms, 230ms;
+  }
+
+  .btn:not(:disabled):active,
+  .branch-action:not(:disabled):active {
+    scale: .97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.food-card, .tile, .branch-card, .contact-branch-card):hover {
+    transform: none !important;
+  }
+}

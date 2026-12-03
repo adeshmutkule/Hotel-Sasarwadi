@@ -1,21 +1,3 @@
-.page-gallery .section-heading h2 {
-  text-wrap: balance;
-}
-
-.page-gallery #gallery .tile {
-  padding: 0;
-  border-top: 0;
-}
-
-.page-gallery #gallery .tile img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 0;
-  object-fit: cover;
-}
-
 .page-gallery #gallery .tile p {
   margin: 13px 20px 18px;
   color: var(--wine);

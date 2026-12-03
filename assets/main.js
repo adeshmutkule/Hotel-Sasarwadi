@@ -56,7 +56,9 @@ function menu(query = '') {
     if (item.image) {
       const image = el('img', '', card);
       image.src = item.image;
-      image.alt = 'Reference food photograph';
+      image.alt = item.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
     } else {
       const placeholder = el('div', '', card);
       placeholder.className = 'dish-placeholder';
@@ -448,8 +450,10 @@ if ($('gallery')) {
     const card = el('div', '', $('gallery'));
     card.className = 'tile';
     const image = el('img', '', card);
-    image.src = item.image || '';
-    image.alt = 'Reference food photograph';
+    image.src = item.image || 'assets/logo.png';
+    image.alt = item.name;
+    image.loading = 'lazy';
+    image.decoding = 'async';
     el('p', item.name, card);
   });
 }
@@ -457,8 +461,8 @@ if ($('gallery')) {
 const toggle = $('toggle');
 const nav = $('nav');
 if (toggle && nav) {
-  toggle.onclick = () => nav.classList.toggle('open');
   toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(nav.classList.contains('open')));
   });
 }

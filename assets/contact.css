@@ -254,29 +254,21 @@
 }
 
 .contact-branch-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
   margin-top: 4px;
 }
 
 .contact-branch-actions .branch-action {
-  display: flex;
-  min-width: 0;
   min-height: 42px;
-  align-items: center;
-  justify-content: center;
   padding: 7px 9px;
-  border: 1px solid #dfcfbd;
   border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
   font-size: 13px;
-  font-weight: 800;
   line-height: 1.25;
-  text-align: center;
   overflow-wrap: anywhere;
   transition: filter 150ms ease, transform 150ms ease;
+}
+
+.contact-branch-actions .branch-whatsapp {
+  grid-column: 1 / -1;
 }
 
 .contact-branch-actions .branch-action:hover {
@@ -284,26 +276,7 @@
   filter: brightness(1.08);
 }
 
-.contact-branch-actions .branch-call {
-  border-color: var(--wine);
-  background: var(--wine);
-  color: #fff;
-}
-
-.contact-branch-actions .branch-directions {
-  border-color: #1d5e8a;
-  background: #1d5e8a;
-  color: #fff;
-}
-
-.contact-branch-actions .branch-google {
-  background: #f4ecdf;
-}
-
-.contact-branch-actions .branch-whatsapp {
-  grid-column: 1 / -1;
-  border-color: #168746;
-  background: #168746;
+.contact-branch-actions :is(.branch-call, .branch-directions, .branch-whatsapp):hover {
   color: #fff;
 }
 

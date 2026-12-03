@@ -1,5 +1,3 @@
-document.documentElement.dataset.page = "index";
-
 const homeHero = document.querySelector('.page-index .hero');
 const homeCredit = homeHero?.querySelector('.hero-credit');
 
@@ -19,7 +17,6 @@ if (homeHero && homeCredit) {
     }
   ];
   let currentSlide = 0;
-  let timer;
   let firstSlide = true;
 
   function showSlide(index) {
@@ -45,5 +42,13 @@ if (homeHero && homeCredit) {
   });
 
   showSlide(0);
-  timer = window.setInterval(() => showSlide(currentSlide + 1), 8000);
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  function syncSlideshow() {
+    clearInterval(timer);
+    if (!motion.matches && !document.hidden) timer = setInterval(() => showSlide(currentSlide + 1), 8000);
+  }
+  motion.addEventListener('change', syncSlideshow);
+  document.addEventListener('visibilitychange', syncSlideshow);
+  syncSlideshow();
 }

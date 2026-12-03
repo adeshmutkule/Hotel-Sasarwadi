@@ -2,10 +2,6 @@
   max-width: 760px;
 }
 
-.page-about .section-heading h2 {
-  text-wrap: balance;
-}
-
 .page-about .about-review-card {
   align-items: flex-start;
 }
